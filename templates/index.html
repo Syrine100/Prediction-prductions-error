@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fehler Prediction Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("/static/ovens.png") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    header {
+      background-color: rgba(0, 51, 102, 0.85);
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    header img {
+      height: 50px;
+      margin-right: 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px 20px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input[type="number"], select {
+      padding: 8px 10px;
+      border: 1px solid #bbb;
+      border-radius: 5px;
+      font-size: 14px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    input[type="file"] {
+      grid-column: 1 / -1;
+    }
+
+    button {
+      grid-column: 1 / -1;
+      background-color: #004080;
+      color: white;
+      border: none;
+      padding: 12px 0;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0066cc;
+    }
+
+    #result {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #004080;
+      min-height: 40px;
+    }
+
+    #featureImportance {
+      width: 100%;
+      max-width: 800px;
+      margin: 25px auto 0 auto;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      padding: 15px;
+      margin-top: 40px;
+      background-color: rgba(0,51,102,0.85);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/static/bsh.png" alt="Company Logo" />
+    <h1>Fehler Prediction Dashboard</h1>
+  </header>
+  <main>
+    <form id="predictForm">
+      <label for="FrontpanelID">Frontpanel ID:</label>
+      <input type="text" id="FrontpanelID" name="FrontpanelID" required placeholder="Enter FrontpanelID" />
+      <label for="jsonUpload" style="font-weight: 600; margin-bottom: 5px; display: block;">Upload JSON File with Features:</label>
+      <input type="file" id="jsonUpload" accept=".json" style="margin-bottom: 20px;" />
+      <label for="Klasse">Klasse:</label>
+      <input type="text" id="Klasse" name="Klasse" required placeholder="Enter Klasse" />
+      <label for="AutoklavDruck">AutoklavDruck:</label>
+      <input type="number" step="any" id="AutoklavDruck" name="AutoklavDruck" required />
+
+      <label for="AutoklavTemperatur">AutoklavTemperatur:</label>
+      <input type="number" step="any" id="AutoklavTemperatur" name="AutoklavTemperatur" required />
+
+      <label for="BlendeKraftlinks">BlendeKraftlinks:</label>
+      <input type="number" step="any" id="BlendeKraftlinks" name="BlendeKraftlinks" required />
+
+      <label for="BlendeKraftrechts">BlendeKraftrechts:</label>
+      <input type="number" step="any" id="BlendeKraftrechts" name="BlendeKraftrechts" required />
+
+      <label for="DisplayHelligkeit">DisplayHelligkeit:</label>
+      <input type="number" step="any" id="DisplayHelligkeit" name="DisplayHelligkeit" required />
+
+      <label for="DisplayKraft">DisplayKraft:</label>
+      <input type="number" step="any" id="DisplayKraft" name="DisplayKraft" required />
+
+      <label for="DisplayVakuum">DisplayVakuum:</label>
+      <input type="number" step="any" id="DisplayVakuum" name="DisplayVakuum" required />
+
+      <label for="ReinraumDisplayDruck">ReinraumDisplayDruck:</label>
+      <input type="number" step="any" id="ReinraumDisplayDruck" name="ReinraumDisplayDruck" required />
+
+      <label for="ReinraumDisplayFeucht">ReinraumDisplayFeucht:</label>
+      <input type="number" step="any" id="ReinraumDisplayFeucht" name="ReinraumDisplayFeucht" required />
+
+      <label for="ReinraumDisplayTemp">ReinraumDisplayTemp:</label>
+      <input type="number" step="any" id="ReinraumDisplayTemp" name="ReinraumDisplayTemp" required />
+
+      <label for="OCAPresskraft">OCAPresskraft:</label>
+      <input type="number" step="any" id="OCAPresskraft" name="OCAPresskraft" required />
+
+      <label for="OCAVakuum">OCAVakuum:</label>
+      <input type="number" step="any" id="OCAVakuum" name="OCAVakuum" required />
+
+      <label for="ReinraumOnscreenDruck">ReinraumOnscreenDruck:</label>
+      <input type="number" step="any" id="ReinraumOnscreenDruck" name="ReinraumOnscreenDruck" required />
+
+      <label for="ReinraumOnscreenFeucht">ReinraumOnscreenFeucht:</label>
+      <input type="number" step="any" id="ReinraumOnscreenFeucht" name="ReinraumOnscreenFeucht" required />
+
+      <label for="ReinraumOnscreenTemp">ReinraumOnscreenTemp:</label>
+      <input type="number" step="any" id="ReinraumOnscreenTemp" name="ReinraumOnscreenTemp" required />
+
+      <label for="WaschenLeitwert">WaschenLeitwert:</label>
+      <input type="number" step="any" id="WaschenLeitwert" name="WaschenLeitwert" required />
+
+      <label for="WaschenTemperatur">WaschenTemperatur:</label>
+      <input type="number" step="any" id="WaschenTemperatur" name="WaschenTemperatur" required />
+
+      <button type="submit">Predict Fehler</button>
+    </form>
+
+    <div id="result"></div>
+
+    <div id="featureImportance">
+      <canvas id="featureChart" width="700" height="400"></canvas>
+    </div>
+  </main>
+
+  <footer>
+    &copy; BSH Hausgeräte Service GmbH. All rights reserved.
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const form = document.getElementById('predictForm');
+    const resultDiv = document.getElementById('result');
+    const tipsDiv = document.getElementById('tips');
+    const ctx = document.getElementById('featureChart').getContext('2d');
+    let chart;
+
+    // Color-code confidence text based on probability thresholds
+    function getConfidenceColor(prob) {
+      if (prob >= 0.75) return 'red';       // High risk
+      else if (prob >= 0.5) return 'orange'; // Medium risk
+      else return 'green';                   // Low risk
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      resultDiv.textContent = "Predicting...";
+
+      const formData = new FormData(form);
+      const Klasse = formData.get('Klasse');
+
+      // Build input JSON with all features as numbers
+      const inputData = {};
+      formData.forEach((value, key) => {
+        if (key !== 'Klasse') {
+          inputData[key] = parseFloat(value);
+        }
+      });
+
+      console.log("Frontend is sending to backend:", {
+  Klasse: Klasse,
+  features: inputData
+    });
+
+
+      try {
+        const response = await fetch('/predict', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            Klasse: Klasse,
+            features: inputData
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+          resultDiv.textContent =
+           "Error: " + data.error;
+          return;
+        }
+      // Log the raw probability to check what the backend sent
+      console.log("Backend Probability Raw:", data.probability);
+
+      // Safely parse and format the probability percentage
+      const probabilityPercent = (parseFloat(data.probability) * 100).toFixed(2);
+
+    // Log the final percentage for double-checking
+    console.log("Formatted Probability %:", probabilityPercent);
+
+    // Color-coded confidence and prediction display
+    resultDiv.innerHTML = `
+      Prediction: <strong>${data.prediction === 1 ? "Fehler (Error)" : "No Fehler"}</strong><br/>
+      Probability: <strong style="color:${getConfidenceColor(data.probability)}">${probabilityPercent}%</strong>
+    `;
+
+
+        // Update chart with feature importances
+        const labels = data.feature_importances.map(fi => fi[0]);
+        const values = data.feature_importances.map(fi => fi[1]);
+
+        if (chart) chart.destroy();
+        chart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Feature Importance',
+              data: values,
+              backgroundColor: labels.map(() => 'rgba(54, 162, 235, 0.7)'),
+              borderColor: labels.map(() => 'rgba(54, 162, 235, 1)'),
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            },
+            plugins: {
+              legend: {
+                display: false
+              }
+            }
+          }
+        });
+
+      } catch (error) {
+        resultDiv.textContent = "Error: " + error.message;
+      }
+    });
+
+document.getElementById('jsonUpload').addEventListener('change', (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const json = JSON.parse(e.target.result);
+
+      // Set klasse if present
+      if (json.Klasse) {
+        form.Klasse.value = json.Klasse;
+      }
+
+      // Fill in other inputs
+      for (const key in json) {
+        if (key !== 'Klasse' && form.elements[key]) {
+          form.elements[key].value = json[key];
+        }
+      }
+      resultDiv.textContent = "Form populated from JSON file.";
+    } catch {
+      resultDiv.textContent = "Invalid JSON file.";
+    }
+  };
+  reader.readAsText(file);
+});
+
+  </script>
+</body>
+</html> 

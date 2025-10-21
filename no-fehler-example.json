@@ -1,0 +1,21 @@
+{
+  "Klasse": 3,
+  "FrontpanelID":12345,
+  "AutoklavDruck": 6951.85,
+  "AutoklavTemperatur": 51.4,
+  "BlendeKraftlinks": 1.98,
+  "BlendeKraftrechts": 1.99,
+  "DisplayHelligkeit": 1124,
+  "DisplayKraft": 2799,
+  "DisplayVakuum": 2.13,
+  "ReinraumDisplayDruck": 30.18,
+  "ReinraumDisplayFeucht": 55.17,
+  "ReinraumDisplayTemp": 20.13,
+  "OCAPresskraft": 4476,
+  "OCAVakuum": 3.18,
+  "ReinraumOnscreenDruck": 29.31,
+  "ReinraumOnscreenFeucht": 55.58,
+  "ReinraumOnscreenTemp": 20.22,
+  "WaschenLeitwert": 1.2,
+  "WaschenTemperatur": 40.17
+}

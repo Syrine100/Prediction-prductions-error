@@ -1,0 +1,23 @@
+{
+  "Klasse": 3,
+  "AutoklavDruck": 3004.13,
+  "AutoklavTemperatur": 37.37,
+  "BlendeKraftlinks": 0,
+  "BlendeKraftrechts": 0,
+  "DisplayHelligkeit": 0,
+  "FrontpanelID":132344,
+  "DisplayKraft": 0,
+  "DisplayVakuum": 0,
+  "ReinraumDisplayDruck": 0,
+  "ReinraumDisplayFeucht": 0,
+  "ReinraumDisplayTemp": 0,
+  "OCAPresskraft": 3256,
+  "OCAVakuum": 1.19,
+  "extra": 6666,
+  "ReinraumOnscreenDruck": 31.02,
+  "ReinraumOnscreenFeucht": 54.04,
+  "ReinraumOnscreenTemp": 20.42,
+  "WaschenLeitwert": 1.75,
+  "WaschenTemperatur": 34.23,
+  "incorrect": 6666
+}

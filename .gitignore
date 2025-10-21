@@ -1,0 +1,5 @@
+static/
+*.png
+__pycache__/
+*.pyc
+.vscode/
